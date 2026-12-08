@@ -47,9 +47,10 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // sdk.NewMeta → BuildCapabilities, which compiles the schema standalone, failing loudly
 // if broken).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.175.1200",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "examplestep", InputDef: "#ExamplestepInput"}},
-		schemaFS)
+		schemaFS,
+	)
 }
 
 type provider struct{ pb.UnimplementedProviderServer }
